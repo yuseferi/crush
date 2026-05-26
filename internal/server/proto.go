@@ -7,7 +7,6 @@ import (
 	"net/http"
 
 	"github.com/charmbracelet/crush/internal/backend"
-	"github.com/charmbracelet/crush/internal/permission"
 	"github.com/charmbracelet/crush/internal/proto"
 	"github.com/charmbracelet/crush/internal/session"
 )
@@ -909,38 +908,12 @@ func (c *controllerV1) handlePostWorkspacePermissionsMode(w http.ResponseWriter,
 		return
 	}
 
-	mode := protoModeToPermission(req.Mode)
+	mode := proto.ProtoModeToPermission(req.Mode)
 	if err := c.backend.SetPermissionMode(id, mode); err != nil {
 		c.handleError(w, r, err)
 		return
 	}
 	w.WriteHeader(http.StatusOK)
-}
-
-// protoModeToPermission converts a proto WorkspacePermissionMode to an
-// internal permission.PermissionMode.
-func protoModeToPermission(mode proto.WorkspacePermissionMode) permission.PermissionMode {
-	switch mode {
-	case proto.WorkspacePermissionModeSuperYolo:
-		return permission.PermissionModeSuperYolo
-	case proto.WorkspacePermissionModeYolo:
-		return permission.PermissionModeYolo
-	default:
-		return permission.PermissionModeNormal
-	}
-}
-
-// permissionModeToProto converts an internal permission.PermissionMode to a
-// proto WorkspacePermissionMode.
-func permissionModeToProto(mode permission.PermissionMode) proto.WorkspacePermissionMode {
-	switch mode {
-	case permission.PermissionModeSuperYolo:
-		return proto.WorkspacePermissionModeSuperYolo
-	case permission.PermissionModeYolo:
-		return proto.WorkspacePermissionModeYolo
-	default:
-		return proto.WorkspacePermissionModeNormal
-	}
 }
 
 // handleError maps backend errors to HTTP status codes and writes the

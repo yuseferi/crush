@@ -101,7 +101,7 @@ func wrapEvent(ev any) *pubsub.Payload {
 		return envelope(pubsub.PayloadTypePermissionModeChanged, pubsub.Event[proto.PermissionModeEvent]{
 			Type: e.Type,
 			Payload: proto.PermissionModeEvent{
-				Mode: permissionModeToProto(e.Payload.Mode),
+				Mode: proto.PermissionModeToProto(e.Payload.Mode),
 			},
 		})
 	default:

@@ -304,29 +304,11 @@ func (w *ClientWorkspace) PermissionDeny(perm permission.PermissionRequest) {
 }
 
 func (w *ClientWorkspace) PermissionMode() permission.PermissionMode {
-	switch w.cached().PermissionMode {
-	case proto.WorkspacePermissionModeSuperYolo:
-		return permission.PermissionModeSuperYolo
-	case proto.WorkspacePermissionModeYolo:
-		return permission.PermissionModeYolo
-	default:
-		return permission.PermissionModeNormal
-	}
+	return proto.ProtoModeToPermission(w.cached().PermissionMode)
 }
 
 func (w *ClientWorkspace) PermissionSetMode(mode permission.PermissionMode) {
-	var protoMode proto.WorkspacePermissionMode
-	switch mode {
-	case permission.PermissionModeSuperYolo:
-		protoMode = proto.WorkspacePermissionModeSuperYolo
-	case permission.PermissionModeYolo:
-		protoMode = proto.WorkspacePermissionModeYolo
-	default:
-		protoMode = proto.WorkspacePermissionModeNormal
-	}
-	if err := w.client.SetPermissionMode(context.Background(), w.workspaceID(), protoMode); err == nil {
-		w.refreshWorkspace()
-	}
+	_ = w.client.SetPermissionMode(context.Background(), w.workspaceID(), proto.PermissionModeToProto(mode))
 }
 
 // -- FileTracker --

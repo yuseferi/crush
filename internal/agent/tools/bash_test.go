@@ -8,47 +8,12 @@ import (
 	"charm.land/fantasy"
 	"github.com/charmbracelet/crush/internal/config"
 	"github.com/charmbracelet/crush/internal/permission"
+	"github.com/charmbracelet/crush/internal/permission/testutil"
 	"github.com/charmbracelet/crush/internal/pubsub"
 	"github.com/charmbracelet/crush/internal/shell"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
-
-type mockBashPermissionService struct {
-	*pubsub.Broker[permission.PermissionRequest]
-}
-
-func (m *mockBashPermissionService) Request(ctx context.Context, req permission.CreatePermissionRequest) (bool, error) {
-	return true, nil
-}
-
-func (m *mockBashPermissionService) Grant(req permission.PermissionRequest) {}
-
-func (m *mockBashPermissionService) Deny(req permission.PermissionRequest) {}
-
-func (m *mockBashPermissionService) GrantPersistent(req permission.PermissionRequest) {}
-
-func (m *mockBashPermissionService) AutoApproveSession(sessionID string) {}
-
-func (m *mockBashPermissionService) SetSkipRequests(skip bool) {}
-
-func (m *mockBashPermissionService) SkipRequests() bool {
-	return false
-}
-
-func (m *mockBashPermissionService) SetPermissionMode(mode permission.PermissionMode) {}
-
-func (m *mockBashPermissionService) PermissionMode() permission.PermissionMode {
-	return permission.PermissionModeNormal
-}
-
-func (m *mockBashPermissionService) SubscribeNotifications(ctx context.Context) <-chan pubsub.Event[permission.PermissionNotification] {
-	return make(<-chan pubsub.Event[permission.PermissionNotification])
-}
-
-func (m *mockBashPermissionService) SubscribeModeChanges(ctx context.Context) <-chan pubsub.Event[permission.ModeChangedEvent] {
-	return make(<-chan pubsub.Event[permission.ModeChangedEvent])
-}
 
 func TestBashTool_DefaultAutoBackgroundThreshold(t *testing.T) {
 	workingDir := t.TempDir()
@@ -91,7 +56,7 @@ func TestBashTool_CustomAutoBackgroundThreshold(t *testing.T) {
 }
 
 func newBashToolForTest(workingDir string) fantasy.AgentTool {
-	permissions := &mockBashPermissionService{Broker: pubsub.NewBroker[permission.PermissionRequest]()}
+	permissions := &testutil.MockPermissionService{Broker: pubsub.NewBroker[permission.PermissionRequest]()}
 	attribution := &config.Attribution{TrailerStyle: config.TrailerStyleNone}
 	return NewBashTool(permissions, workingDir, attribution, "test-model")
 }

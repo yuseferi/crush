@@ -7,46 +7,9 @@ import (
 	"testing"
 
 	"github.com/charmbracelet/crush/internal/history"
-	"github.com/charmbracelet/crush/internal/permission"
 	"github.com/charmbracelet/crush/internal/pubsub"
 	"github.com/stretchr/testify/require"
 )
-
-type mockPermissionService struct {
-	*pubsub.Broker[permission.PermissionRequest]
-}
-
-func (m *mockPermissionService) Request(ctx context.Context, req permission.CreatePermissionRequest) (bool, error) {
-	return true, nil
-}
-
-func (m *mockPermissionService) Grant(req permission.PermissionRequest) {}
-
-func (m *mockPermissionService) Deny(req permission.PermissionRequest) {}
-
-func (m *mockPermissionService) GrantPersistent(req permission.PermissionRequest) {}
-
-func (m *mockPermissionService) AutoApproveSession(sessionID string) {}
-
-func (m *mockPermissionService) SetSkipRequests(skip bool) {}
-
-func (m *mockPermissionService) SkipRequests() bool {
-	return false
-}
-
-func (m *mockPermissionService) SetPermissionMode(mode permission.PermissionMode) {}
-
-func (m *mockPermissionService) PermissionMode() permission.PermissionMode {
-	return permission.PermissionModeNormal
-}
-
-func (m *mockPermissionService) SubscribeNotifications(ctx context.Context) <-chan pubsub.Event[permission.PermissionNotification] {
-	return make(<-chan pubsub.Event[permission.PermissionNotification])
-}
-
-func (m *mockPermissionService) SubscribeModeChanges(ctx context.Context) <-chan pubsub.Event[permission.ModeChangedEvent] {
-	return make(<-chan pubsub.Event[permission.ModeChangedEvent])
-}
 
 type mockHistoryService struct {
 	*pubsub.Broker[history.File]

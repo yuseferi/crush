@@ -28,8 +28,7 @@ func TestCrushInfo_MinimalConfig(t *testing.T) {
 	require.NotContains(t, output, "[providers]")
 	require.NotContains(t, output, "[lsp]")
 	require.NotContains(t, output, "[mcp]")
-	require.Contains(t, output, "[permissions]")
-	require.Contains(t, output, "mode = normal")
+	require.NotContains(t, output, "[permissions]")
 	require.NotContains(t, output, "[tools]")
 }
 
@@ -311,6 +310,7 @@ func TestCrushInfo_EmptySectionsOmitted(t *testing.T) {
 	})
 
 	output := buildCrushInfo(cfg, nil, nil, nil, nil)
+	require.NotContains(t, output, "[permissions]")
 	require.NotContains(t, output, "[tools]")
 	require.NotContains(t, output, "[lsp]")
 	require.NotContains(t, output, "[mcp]")

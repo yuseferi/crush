@@ -14,7 +14,6 @@ import (
 	"github.com/charmbracelet/crush/internal/config"
 	"github.com/charmbracelet/crush/internal/csync"
 	"github.com/charmbracelet/crush/internal/db"
-	"github.com/charmbracelet/crush/internal/permission"
 	"github.com/charmbracelet/crush/internal/proto"
 	"github.com/charmbracelet/crush/internal/skills"
 	"github.com/charmbracelet/crush/internal/ui/util"
@@ -98,12 +97,7 @@ func (b *Backend) CreateWorkspace(args proto.Workspace) (*Workspace, proto.Works
 		return nil, proto.Workspace{}, fmt.Errorf("failed to initialize config: %w", err)
 	}
 
-	switch args.PermissionMode {
-	case proto.WorkspacePermissionModeSuperYolo:
-		cfg.Overrides().PermissionMode = permission.PermissionModeSuperYolo
-	case proto.WorkspacePermissionModeYolo:
-		cfg.Overrides().PermissionMode = permission.PermissionModeYolo
-	}
+	cfg.Overrides().PermissionMode = proto.ProtoModeToPermission(args.PermissionMode)
 
 	if err := createDotCrushDir(cfg.Config().Options.DataDirectory); err != nil {
 		return nil, proto.Workspace{}, fmt.Errorf("failed to create data directory: %w", err)
@@ -158,7 +152,7 @@ func (b *Backend) CreateWorkspace(args proto.Workspace) (*Workspace, proto.Works
 		Path:           args.Path,
 		DataDir:        cfg.Config().Options.DataDirectory,
 		Debug:          cfg.Config().Options.Debug,
-		PermissionMode: permissionModeToProto(cfg.Overrides().PermissionMode),
+		PermissionMode: proto.PermissionModeToProto(cfg.Overrides().PermissionMode),
 		Config:         cfg.Config(),
 		Env:            args.Env,
 		Skills:         skillStatesToProto(skillStates),
@@ -261,23 +255,10 @@ func workspaceToProto(ws *Workspace) proto.Workspace {
 	out := proto.Workspace{
 		ID:             ws.ID,
 		Path:           ws.Path,
-		PermissionMode: permissionModeToProto(ws.Cfg.Overrides().PermissionMode),
+		PermissionMode: proto.PermissionModeToProto(ws.Cfg.Overrides().PermissionMode),
 		DataDir:        cfg.Options.DataDirectory,
 		Debug:          cfg.Options.Debug,
 		Config:         cfg,
 	}
 	return out
-}
-
-// permissionModeToProto converts an internal permission.PermissionMode to the
-// proto wire representation.
-func permissionModeToProto(mode permission.PermissionMode) proto.WorkspacePermissionMode {
-	switch mode {
-	case permission.PermissionModeSuperYolo:
-		return proto.WorkspacePermissionModeSuperYolo
-	case permission.PermissionModeYolo:
-		return proto.WorkspacePermissionModeYolo
-	default:
-		return proto.WorkspacePermissionModeNormal
-	}
 }

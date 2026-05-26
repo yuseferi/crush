@@ -1881,14 +1881,14 @@ func (m *UI) handleKeyPressMsg(msg tea.KeyPressMsg) tea.Cmd {
 			cmds = append(cmds, tea.Suspend)
 			return true
 		case key.Matches(msg, m.keyMap.ToggleYolo):
-			yolo := !m.com.Workspace.PermissionSkipRequests()
-			m.com.Workspace.PermissionSetSkipRequests(yolo)
-			m.setEditorPrompt(yolo)
-			status := "disabled"
-			if yolo {
-				status = "enabled"
+			if m.com.Workspace.PermissionMode() == permission.PermissionModeYolo {
+				m.com.Workspace.PermissionSetMode(permission.PermissionModeNormal)
+				cmds = append(cmds, util.ReportInfo("Yolo mode disabled"))
+			} else {
+				m.com.Workspace.PermissionSetMode(permission.PermissionModeYolo)
+				cmds = append(cmds, util.ReportInfo("Yolo mode enabled"))
 			}
-			cmds = append(cmds, util.ReportInfo("Yolo mode "+status))
+			m.setEditorPrompt(m.com.Workspace.PermissionMode())
 			return true
 		}
 		return false
