@@ -1,0 +1,37 @@
+internal/config/config.go
+  s_d02a44a657fc7a::t_70a0c5b0ac5691 136-142
+internal/config/load.go
+  s_d02a44a657fc7a::t_876d7681bf28b5 18,20,25
+  s_d02a44a657fc7a::t_879dc904650ccd 344-398,404,407,411,431-438,440-455,457-458,460-464,474-480
+internal/discover/litellm_test.go
+  s_d02a44a657fc7a::t_25820857921c1c 1-54,67-190
+  s_d02a44a657fc7a::t_37ff53ea4ae14f 55-66
+internal/discover/discover.go
+  s_d02a44a657fc7a::t_55655fc06cfdbd 1-100
+internal/discover/enricher.go
+  s_d02a44a657fc7a::t_d51c6ef0d14ff7 1-41
+internal/agent/coordinator.go
+  s_d02a44a657fc7a::t_665e4f5ac20803 26
+  s_d02a44a657fc7a::t_9d7bce1c73e9ba 420-428
+  s_d02a44a657fc7a::t_e5d18453f11f20 937-941
+internal/discover/litellm.go
+  s_d02a44a657fc7a::t_58d8dfb353b31d 1-8,10-145,156-181
+  s_d02a44a657fc7a::t_c4ac6162e8ee18 9
+  s_d02a44a657fc7a::t_10014683f8a206 146-155
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.3",
+  "base_commit_sha": "01d3e8b2c880eb70506f94dfbd469c1f7a1f8616",
+  "prompts": {},
+  "sessions": {
+    "s_d02a44a657fc7a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_16182cae9ffe2zGo93ujtB7p15",
+        "model": "claude-opus-4-6"
+      },
+      "human_author": "Yusef Mohamadi <yuseferi@gmail.com>"
+    }
+  }
+}
